@@ -110,10 +110,11 @@
       + ((options.position && options.position.indexOf('top') >= 0) ? target.top - balloon.height
       : ((options.position && options.position.indexOf('bottom') >= 0) ? target.bottom
       : target.center.top - balloon.height / 2)));
-    balloon.setLeft(options.offsetX
+	var balloon_position = options.offsetX
       + ((options.position && options.position.indexOf('left') >= 0) ? target.left - balloon.width
       : ((options.position && options.position.indexOf('right') >= 0) ? target.right
-      : target.center.left - balloon.width / 2)));
+      : target.center.left - balloon.width / 2));
+    balloon.setLeft(balloon_position > 0 ? balloon_position : 0);
     if(options.tipSize > 0) {
       // Add hidden balloon tips into balloon body.
       if($balloon.data('outerTip')) { $balloon.data('outerTip').remove(); $balloon.removeData('outerTip'); }
