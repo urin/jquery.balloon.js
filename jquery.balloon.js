@@ -354,6 +354,32 @@
     });
   };
 
+  $.fn.asyncBalloon = function(fn) {
+    const $target = $(this), target = this;
+    var showBalloon = true;
+
+    function balloon(options) {
+      // register the balloon
+      $target.balloon(options);
+
+      // and display it now (i.e. handle this mouseover)
+      // if the mouse is still over the target
+      if(showBalloon) { $target.trigger('mouseover'); }
+    }
+
+    $target.one('mouseover', function() {
+      const promise = fn.call(target, balloon);
+      if(promise && $.isFunction(promise.then)) {
+        promise.then(balloon);
+      }
+    }).one('mouseleave', function() {
+      // if the mouse leaves the target before the balloon has been displayed,
+      // don't show it. this prevents the balloon getting stuck i.e. displayed
+      // when the mouse is no longer over the target
+      showBalloon = false;
+    })
+  };
+
   $.balloon = {
     defaults: {
       contents: null, html: false, classname: null,
