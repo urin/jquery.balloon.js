@@ -35,11 +35,6 @@ Distinct features
 ## Support
 Chrome 49+, Firefox 36+, IE11+, IE Edge, Safari 9.1+, Opera 28+, Android Browser 50+
 
-## Links
-Detail explanation [here](//urin.github.io/posts/2014/jquery-balloon-js) (in Japanese).
-
-[jquery.balloon.js - URIN HACK](//urin.github.io/posts/2014/jquery-balloon-js)
-
 Copyright
 ------------------------
 &copy; 2011 Urin
